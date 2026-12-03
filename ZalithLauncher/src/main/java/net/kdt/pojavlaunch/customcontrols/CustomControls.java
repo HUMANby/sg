@@ -43,19 +43,19 @@ public class CustomControls {
 		if (mControlInfoDataList == null) mControlInfoDataList = new ControlInfoData();
 		if (scaledAt <= 0f) scaledAt = 100f;
 		// Gson bypasses Kotlin's null-safety, so these "non-null" strings can still be null here.
-		Object n = mControlInfoDataList.name, v = mControlInfoDataList.version,
-				a = mControlInfoDataList.author, d = mControlInfoDataList.desc;
-		if (n == null) mControlInfoDataList.name = "null";
-		if (v == null) mControlInfoDataList.version = "null";
-		if (a == null) mControlInfoDataList.author = "null";
-		if (d == null) mControlInfoDataList.desc = "null";
+		Object infoName = mControlInfoDataList.name, infoVersion = mControlInfoDataList.version,
+				infoAuthor = mControlInfoDataList.author, infoDesc = mControlInfoDataList.desc;
+		if (infoName == null) mControlInfoDataList.name = "null";
+		if (infoVersion == null) mControlInfoDataList.version = "null";
+		if (infoAuthor == null) mControlInfoDataList.author = "null";
+		if (infoDesc == null) mControlInfoDataList.desc = "null";
 
-		mControlDataList.removeIf(d -> d == null);
-		mJoystickDataList.removeIf(d -> d == null);
-		mDrawerDataList.removeIf(d -> d == null || d.properties == null);
+		mControlDataList.removeIf(c -> c == null);
+		mJoystickDataList.removeIf(j -> j == null);
+		mDrawerDataList.removeIf(dr -> dr == null || dr.properties == null);
 
-		for (ControlData d : mControlDataList) fixControlData(d);
-		for (ControlJoystickData d : mJoystickDataList) fixControlData(d);
+		for (ControlData c : mControlDataList) fixControlData(c);
+		for (ControlJoystickData j : mJoystickDataList) fixControlData(j);
 		for (ControlDrawerData drawer : mDrawerDataList) {
 			fixControlData(drawer.properties);
 			if (drawer.buttonProperties != null) {
